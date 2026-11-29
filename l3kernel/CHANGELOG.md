@@ -11,6 +11,7 @@ this project uses date-based 'snapshot' version identifiers.
 ### Changed
 
 - Redefine `verbatim*` as fancyvrb's `Verbatim*` in l3doc
+- Set primitive paper size for DVI routes
 
 ### Fixed
 
