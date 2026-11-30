@@ -8,6 +8,10 @@ this project uses date-based 'snapshot' version identifiers.
 
 ## [Unreleased]
 
+### Changed
+
+- Redefine `verbatim*` as fancyvrb's `Verbatim*` in l3doc
+
 ### Fixed
 
 - Enhance peek code checks with probing mechanism (issue \#1434)
