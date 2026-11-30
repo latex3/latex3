@@ -11,10 +11,10 @@ maindir = ".."
 docfiledir = "./doc"
 
 -- Non-standard settings
-checkconfigs = 
+checkconfigs =
   {
     "build",
-    "config-ptex", "config-backend", "config-l3doc", 
+    "config-ptex", "config-backend", "config-l3doc",
     "config-plain", "config-context"
   }
 checkfiles   = {"l3names.def"}
@@ -121,7 +121,7 @@ function cmdcheck()
     os_setenv .. " TEXINPUTS=." .. os_pathsep .. abspath(localdir)
       .. os_pathsep ..
     os_concat ..
-    stdengine .. " --fmt=" .. string.gsub(stdengine, "tex$", "latex") .. 
+    stdengine .. " --fmt=" .. string.gsub(stdengine, "tex$", "latex") ..
       " --interaction=batchmode" ..
       " \"\\PassOptionsToClass{check}{l3doc} \\input source3.tex \""
       .. " > " .. os_null
