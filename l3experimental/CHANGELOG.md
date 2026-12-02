@@ -8,6 +8,8 @@ this project uses date-based 'snapshot' version identifiers.
 
 ## [Unreleased]
 
+## [2026-12-02]
+
 ### Added
 
 - `\draw_path_xmin:`, `\draw_path_ymin:`, `\draw_path_xmax:`, `\draw_path_ymax:`
@@ -508,7 +510,8 @@ this project uses date-based 'snapshot' version identifiers.
 - New `l3color` module using `xcolor`-like expression syntax
 - New `l3draw` module, based on `pgf` layer of the TikZ system
 
-[Unreleased]: https://github.com/latex3/latex3/compare/2026-06-18...HEAD
+[Unreleased]: https://github.com/latex3/latex3/compare/2026-12-02...HEAD
+[2026-12-02]: https://github.com/latex3/latex3/compare/2026-06-18...2026-12-02
 [2026-06-18]: https://github.com/latex3/latex3/compare/2026-05-26...2026-06-18
 [2026-05-26]: https://github.com/latex3/latex3/compare/2026-05-15...2026-05-26
 [2026-05-15]: https://github.com/latex3/latex3/compare/2026-04-28...2026-05-15
