@@ -8,6 +8,11 @@ this project uses date-based 'snapshot' version identifiers.
 
 ## [Unreleased]
 
+### Fixed
+
+- Values for `\l_keys_path_str` and `\l_keys_key_str` when key name contains a
+  `+`  (issue \#2012)
+
 ## [2026-12-02]
 
 ### Changed
