@@ -10,8 +10,8 @@ this project uses date-based 'snapshot' version identifiers.
 
 ### Fixed
 
-- Values for `\l_keys_path_str` and `\l_keys_key_str` when key name contains a
-  `+`  (issue \#2012)
+- Reset inherited key strings to handle literal `+` key names
+  (issue \#2012)
 
 ## [2026-12-02]
 
