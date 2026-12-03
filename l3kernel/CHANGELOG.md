@@ -12,6 +12,7 @@ this project uses date-based 'snapshot' version identifiers.
 
 - Values for `\l_keys_path_str` and `\l_keys_key_str` when key name contains a
   `+`  (issue \#2012)
+- Avoid a Lua error when loading backend in ConTeXt
 
 ## [2026-12-02]
 
