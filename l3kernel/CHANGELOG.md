@@ -12,6 +12,7 @@ this project uses date-based 'snapshot' version identifiers.
 
 - Reset inherited key strings to handle literal `+` key names
   (issue \#2012)
+- Avoid a Lua error when loading backend in ConTeXt
 
 ## [2026-12-02]
 
