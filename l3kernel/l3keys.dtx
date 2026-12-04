@@ -43,7 +43,7 @@
 %    }^^A
 % }
 %
-% \date{Released 2026-11-26}
+% \date{Released 2026-12-02}
 %
 % \maketitle
 %
@@ -872,6 +872,14 @@
 %         }
 %     }
 % \end{verbatim}
+%
+% Since the \texttt{+=} syntax is recognized by a |+| at the end of the key
+% name, a key which has itself been defined with a name that ends in~|+|
+% (for example |key+ .code:n = {...}|, or just~|+ .code:n = {...}|) takes
+% precedence: when such a key exists (or is inherited), setting
+% \texttt{key+} selects that key rather than appending to \texttt{key}. In this
+% case \cs{l_keys_path_str} and \cs{l_keys_key_str} contain the trailing
+% |+| as part of the name, just as they do for every other key.
 %
 % When keys processed using \cs{keys_precompile:nnN}, the result of using
 % the \texttt{+=} syntax is to create a token list which will \emph{modify}
@@ -3329,6 +3337,7 @@
 %
 % \begin{macro}{\@@_set_keyval:n, \@@_set_keyval:nn}
 % \begin{macro}{\@@_set_keyval:nnn, \@@_set_keyval:onn}
+% \begin{macro}{\@@_aug_key:, \@@_aug_key_true:}
 % \begin{macro}{\@@_find_key_module:wNN}
 % \begin{macro}
 %   {
@@ -3381,6 +3390,7 @@
         \str_if_empty:NF \l_@@_module_str { / }
         \l_keys_key_str
       }
+    \str_if_empty:NF \l_@@_aug_str { \@@_aug_key: }
     \tl_set_eq:NN \l_keys_key_tl \l_keys_key_str
     \@@_value_or_default:n {#3}
     \bool_if:NTF \l_@@_selective_bool
@@ -3389,6 +3399,44 @@
     \str_set:Nn \l_@@_module_str {#1}
   }
 \cs_generate_variant:Nn \@@_set_keyval:nnn { o }
+%    \end{macrocode}
+%   A key name which ends in |+| is ambiguous: it can be a request to
+%   \emph{append} to the key without the |+| (as in |key += value|), or it can
+%   be the name of a key which was explicitly defined with a trailing |+| (or
+%   which is just~|+|). By the time we get here the |+| has been split off the
+%   name into \cs{l_@@_aug_str}. Which of the two readings is right is
+%   decided by whether a key with the full name exists, either directly or by
+%   inheritance; this is the same order of preference that \cs{@@_execute:}
+%   uses later. The decision has to be taken \emph{before} the key is set up
+%   as everything that follows (the default value, groups, the \cs{l_keys_path_str}
+%   and \cs{l_keys_key_str} seen by the key code) is looked up using the key
+%   path. For a key with the full name, the |+| is therefore put back
+%   into the key name and path, and \cs{l_@@_aug_str} is emptied so that the
+%   key is treated as an ordinary one. Otherwise nothing changes and the
+%   |+| keeps its meaning of ``append''. The key name is kept in
+%   \cs{l_keys_key_tl} while the inheritance test is made (which looks at
+%   \cs{l_keys_key_str} and the parent of the path, and the latter is not
+%   affected by the |+|), so that it can be restored if there is no such key.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_aug_key:
+  {
+    \tl_set_eq:NN \l_keys_key_tl \l_keys_key_str
+    \str_set:Ne \l_keys_key_str { \l_keys_key_str \l_@@_aug_str }
+    \cs_if_exist:cTF { \c_@@_code_root_str \l_keys_path_str \l_@@_aug_str }
+      { \@@_aug_key_true: }
+      {
+        \@@_inherit:NN \c_@@_code_root_str \use_none:nn
+        \str_if_empty:NTF \l_@@_inherit_str
+          { \str_set_eq:NN \l_keys_key_str \l_keys_key_tl }
+          { \@@_aug_key_true: }
+        \str_clear:N \l_@@_inherit_str
+      }
+  }
+\cs_new_protected:Npn \@@_aug_key_true:
+  {
+    \str_set:Ne \l_keys_path_str { \l_keys_path_str \l_@@_aug_str }
+    \cs_set_nopar:Npn \l_@@_aug_str { }
+  }
 %    \end{macrocode}
 %   This function uses \cs{cs_set_nopar:Npe} internally for performance reasons,
 %   the argument |#1| is already a string in every usage, so turning it into a
@@ -3510,6 +3558,7 @@
 % \end{macro}
 % \end{macro}
 % \end{macro}
+% \end{macro}
 %
 % \begin{macro}{\@@_value_or_default:n}
 % \begin{macro}{\@@_default:Nn}
@@ -3565,7 +3614,7 @@
 % \begin{macro}{\@@_execute:Nn}
 % \begin{macro}{\@@_execute_unknown:}
 % \begin{macro}{\@@_execute_unknown_aux:N}
-% \begin{macro}[EXP]{\@@_execute:Nnn, \@@_execute:Nno}
+% \begin{macro}{\@@_execute:Nnn, \@@_execute:Nno}
 % \begin{macro}{\@@_execute_aux:n}
 % \begin{macro}{\@@_execute_auxi:w, \@@_execute_auxii:w, \@@_execute_auxiii:w}
 % \begin{macro}{\@@_store_unused:,\@@_store_unused_aux:}
@@ -3586,13 +3635,9 @@
         \@@_inherit:NNN #1 \@@_execute:Nn #2
         \str_if_empty:NT \l_@@_inherit_str
           {
-            \bool_if:NTF \l_@@_only_known_bool
-              { \@@_store_unused: }
-              {
-                \str_if_eq:NNTF #1 \c_@@_code_root_str
-                  { \@@_execute_unknown: }
-                  { \@@_execute_unknown_aux:N \c_@@_append_root_str }
-              }
+            \str_if_eq:NNTF #1 \c_@@_code_root_str
+              { \@@_execute_unknown: }
+              { \@@_execute_unknown_aux:N #1 }
           }
       }
   }
@@ -3636,7 +3681,7 @@
               }
               {
                 \msg_error:nnee { keys } { augmented-key-invalid }
-                  \l_keys_key_str
+                  { \exp_not:V \l_keys_key_str }
                   { \exp_not:V \l_keys_value_tl }
               }
           }
@@ -3655,9 +3700,9 @@
 %   \meta{control sequence} be truncated or sometimes completely hidden.
 %   See \url{https://github.com/latex3/latex2e/issues/351}.
 %    \begin{macrocode}
-\cs_new:Npn \@@_execute:Nnn #1#2#3
+\cs_new_protected:Npn \@@_execute:Nnn #1#2#3
   { \@@_execute:Nno #1 {#2} { \prg_do_nothing: #3 } }
-\cs_new:Npn \@@_execute:Nno #1#2#3
+\cs_new_protected:Npn \@@_execute:Nno #1#2#3
   {
      \exp_after:w \exp_after:w \exp_after:w \@@_execute_aux:n
      \exp_after:w \exp_after:w \exp_after:w
@@ -3800,11 +3845,11 @@
 % \begin{macro}{\@@_inherit:nNNN}
 %   Dealing with inheritance and recursion makes life a little interesting.
 %   The string \cs{l_@@_inherit_str} records which parent provided the key
-%   (so that |\@@_choice_find:n| looks in the right place), and a non-empty
+%   (so that \cs{@@_choice_find:n} looks in the right place), and a non-empty
 %   value tells the callers that the key was found. Executing the key can
-%   itself call |\keys_set:nn| (for example via \texttt{.meta:n}), which
-%   clears the string again.  It is therefore reset after the code has run,
-%   before leaving the mapping, so that the key is not treated as unknown
+%   itself call \cs{keys_set:nn} (for example via \texttt{.meta:n}), which
+%   clears the string again. It is therefore set once more after the code has
+%   run, before leaving the mapping, so that the key is not treated as unknown
 %   after it has been executed.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_inherit:NN #1#2

@@ -1,7 +1,7 @@
 Experimental LaTeX3 Concepts
 ============================
 
-Release 2026-06-18
+Release 2026-12-02
 
 Overview
 --------
