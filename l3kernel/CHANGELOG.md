@@ -8,6 +8,11 @@ this project uses date-based 'snapshot' version identifiers.
 
 ## [Unreleased]
 
+### Changed
+
+- Normalize case output of `\text_bcp_parse:n` following Language Subtag
+  Registry convention
+
 ### Fixed
 
 - Reset inherited key strings to handle literal `+` key names
