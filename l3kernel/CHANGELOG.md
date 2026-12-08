@@ -8,6 +8,8 @@ this project uses date-based 'snapshot' version identifiers.
 
 ## [Unreleased]
 
+## [2026-12-08]
+
 ### Changed
 
 - Normalize case output of `\text_bcp_parse:n` following Language Subtag
@@ -2586,7 +2588,8 @@ this project uses date-based 'snapshot' version identifiers.
 - Step functions have been added for dim variables,
   e.g. `\dim_step_inline:nnnn`
 
-[Unreleased]: https://github.com/latex3/latex3/compare/2026-12-02...HEAD
+[Unreleased]: https://github.com/latex3/latex3/compare/2026-12-08...HEAD
+[2026-12-08]: https://github.com/latex3/latex3/compare/2026-12-02...2026-12-08
 [2026-12-02]: https://github.com/latex3/latex3/compare/2026-11-26...2026-12-02
 [2026-11-26]: https://github.com/latex3/latex3/compare/2026-11-16...2026-11-26
 [2026-11-16]: https://github.com/latex3/latex3/compare/2026-11-10...2026-11-16

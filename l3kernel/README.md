@@ -1,7 +1,7 @@
 LaTeX3 Programming Conventions
 ==============================
 
-Release 2026-12-02
+Release 2026-12-08
 
 Overview
 --------
