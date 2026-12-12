@@ -8,6 +8,11 @@ this project uses date-based 'snapshot' version identifiers.
 
 ## [Unreleased]
 
+### Added
+
+- `\MaintainedBy` and `\MaintainedByLaTeXTeam` in `l3doc`, as in `ltxdoc`
+  (issue \#1359)
+
 ### Fixed
 
 - Store `.usage:n` information for keys in sub-groups under the module rather
