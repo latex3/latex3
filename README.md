@@ -37,7 +37,7 @@ Support material for development is found in:
 Documentation is found in:
 
 * `articles`: discussion of concepts by team members for
-  publication in [_TUGBoat_](http://www.tug.org/tugboat) or elsewhere.
+  publication in [_TUGBoat_](https://www.tug.org/tugboat) or elsewhere.
 
 The repository also contains the directory `xpackages`. This contain code which
 is being used to inform developments in the LaTeX kernel, but is no longer

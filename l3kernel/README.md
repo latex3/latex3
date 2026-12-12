@@ -94,5 +94,5 @@ by e-mail: <latex-team@latex-project.org>.
 -----
 
 <p>Copyright (C) 1998-2012,2015-2026 The LaTeX Project <br />
-<a href="http://latex-project.org/">http://latex-project.org/</a> <br />
+<a href="https://latex-project.org/">https://latex-project.org/</a> <br />
 All rights reserved.</p>

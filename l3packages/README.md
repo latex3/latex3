@@ -1,4 +1,4 @@
-# `l3packages`: Higher-level LaTeX3 Concepts (Deprecated) 
+# `l3packages`: Higher-level LaTeX3 Concepts (Deprecated)
 
 Last updated 2026-03-01
 
