@@ -8,6 +8,11 @@ this project uses date-based 'snapshot' version identifiers.
 
 ## [Unreleased]
 
+### Fixed
+
+- Store `.usage:n` information for keys in sub-groups under the module rather
+  than the sub-group (issue \#1727)
+
 ## [2026-12-08]
 
 ### Changed
