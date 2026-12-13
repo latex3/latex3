@@ -10,6 +10,9 @@ this project uses date-based 'snapshot' version identifiers.
 
 ### Fixed
 
+- Infinite loop or error when case changing Lithuanian, Turkic or Greek text
+  where a look-ahead meets the end of the input or a command, such as
+  uppercasing `i` for `lt` with pdfTeX (issue \#2021)
 - Store `.usage:n` information for keys in sub-groups under the module rather
   than the sub-group (issue \#1727)
 
