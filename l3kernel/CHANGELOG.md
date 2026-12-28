@@ -12,7 +12,8 @@ this project uses date-based 'snapshot' version identifiers.
 
 ### Changed
 
-- Document the new `osname` and `getvar` commands for `l3sys-query`.
+- Document the new `osname` and `getvar` commands for `l3sys-query`
+
 ### Fixed
 
 - Infinite loop or error when case changing Lithuanian, Turkic or Greek text
