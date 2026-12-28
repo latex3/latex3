@@ -12,6 +12,10 @@ this project uses date-based 'snapshot' version identifiers.
 
 - `\draw_transform_matrix:`, `\draw_transform_shift:`
 
+### Fixed
+
+- Correct handling of a rounded corner immediately before closing a path (issue \#2026)
+
 ## [2026-12-02]
 
 ### Added
