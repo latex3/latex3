@@ -8,6 +8,10 @@ this project uses date-based 'snapshot' version identifiers.
 
 ## [Unreleased]
 
+### Added
+
+- `\draw_transform_matrix:`, `\draw_transform_shift:`
+
 ## [2026-12-02]
 
 ### Added
